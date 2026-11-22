@@ -5,6 +5,12 @@ All notable changes to the `crrlcx.dockerized` Ansible collection will be docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.9] - 2026-11-22
+
+### Changed
+
+- `mtproxy`, `telemt` roles: replace the `ansible.builtin.password` lookup with deterministic SHA-256 generation of `mtproxy_secret` and `telemt_secret` to avoid Ansible 2.22 log redaction.
+
 ## [1.6.8] - 2026-11-18bbbb
 
 ### Added
