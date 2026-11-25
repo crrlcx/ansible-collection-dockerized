@@ -5,13 +5,21 @@ All notable changes to the `crrlcx.dockerized` Ansible collection will be docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [1.6.10] - 2026-11-25
+
+### Changed
+
+- `amneziawg` role: update configuration and Docker Compose template for improved network handling.
+
 ## [1.6.9] - 2026-11-22
 
 ### Changed
 
 - `mtproxy`, `telemt` roles: replace the `ansible.builtin.password` lookup with deterministic SHA-256 generation of `mtproxy_secret` and `telemt_secret` to avoid Ansible 2.22 log redaction.
 
-## [1.6.8] - 2026-11-18bbbb
+## [1.6.8] - 2026-11-18
 
 ### Added
 
@@ -180,6 +188,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.1.0] - 2026-03-20
 
+### Added
+
 - New mtproxy role with configuration, tasks, and Docker Compose template
 
 ## [1.0.0] - 2026-03-20
@@ -207,7 +217,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - galaxy.yml, meta/runtime.yml
 - Plugin documentation:
   - plugins/README.md
-
-### Other
-
 - Initial commit

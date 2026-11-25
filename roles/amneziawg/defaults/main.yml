@@ -15,34 +15,37 @@ amneziawg_pgid: 1000
 # Config contents keyed by interface name; values may use the file lookup.
 # Hub configs must set Table=55110 plus the interface number and forwarding/NAT hooks.
 amneziawg_client_config: {}
+amneziawg_network_mode: bridge # bridge, host, or none
+
+# hub configuration
 amneziawg_hub_healthcheck_target: 1.1.1.1
 
 # server configuration
 amneziawg_server_url: auto
 amneziawg_server_port: 51820
-amneziawg_internal_subnet: 10.8.1.0
-amneziawg_use_dns: false
-amneziawg_use_ipv6: false
-amneziawg_peer_dns: auto
-amneziawg_log_confs: false
-amneziawg_allowed_ips:
+amneziawg_server_internal_subnet: 10.8.1.0
+amneziawg_server_use_dns: false
+amneziawg_server_use_ipv6: false
+amneziawg_server_peer_dns: auto
+amneziawg_server_log_confs: false
+amneziawg_server_allowed_ips:
   - 0.0.0.0/0
   - ::/0
-amneziawg_peers:
+amneziawg_server_peers:
   - peer1
-amneziawg_persistent_keepalive_peers: "{{ amneziawg_peers }}"
+amneziawg_server_persistent_keepalive_peers: []
 
 amneziawg_server_defaults:
   SERVERURL: "{{ amneziawg_server_url }}"
   SERVERPORT: "{{ amneziawg_server_port }}"
-  PEERS: "{{ amneziawg_peers | join(',') }}"
-  PEERDNS: "{{ amneziawg_peer_dns }}"
-  INTERNAL_SUBNET: "{{ amneziawg_internal_subnet }}"
-  ALLOWEDIPS: "{{ amneziawg_allowed_ips | join(',') }}"
-  PERSISTENTKEEPALIVE_PEERS: "{{ amneziawg_persistent_keepalive_peers | join(',') }}"
-  LOG_CONFS: "{{ amneziawg_log_confs | ternary('true', 'false') }}"
-  USE_DNS: "{{ amneziawg_use_dns | ternary('true', 'false') }}"
-  IP6_SUBNET: "{{ amneziawg_use_ipv6 | ternary('auto', 'off') }}"
+  PEERS: "{{ amneziawg_server_peers | join(',') }}"
+  PEERDNS: "{{ amneziawg_server_peer_dns }}"
+  INTERNAL_SUBNET: "{{ amneziawg_server_internal_subnet }}"
+  ALLOWEDIPS: "{{ amneziawg_server_allowed_ips | join(',') }}"
+  PERSISTENTKEEPALIVE_PEERS: "{{ amneziawg_server_persistent_keepalive_peers | join(',') | default('all', true) }}"
+  LOG_CONFS: "{{ amneziawg_server_log_confs | ternary('true', 'false') }}"
+  USE_DNS: "{{ amneziawg_server_use_dns | ternary('true', 'false') }}"
+  IP6_SUBNET: "{{ amneziawg_server_use_ipv6 | ternary('auto', 'off') }}"
   IP6_EXIT: "auto"
 
 amneziawg_server:
