@@ -33,6 +33,7 @@
     name:
       - "docker-ce-cli=5:{{ docker_version }}*"
       - "docker-ce=5:{{ docker_version }}*"
+      - "containerd.io={{ docker_containerd_version }}*"
       - "docker-compose-plugin={{ docker_compose_version }}*"
       - docker-buildx-plugin
       - apt-transport-https

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.11] - 2026-12-11
+
+### Changed
+
+- Bump collection version to `1.6.11`.
+- `docker` role: update Docker Engine to `29.10.2`, Docker Compose to `5.8.1`, and pin `containerd.io` to `2.4.3`.
+
 ## [1.6.10] - 2026-11-25
 
 ### Changed
